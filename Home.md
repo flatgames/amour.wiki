@@ -133,6 +133,9 @@ Creates a scene that adapts to current dimensions of the game. The scene node ma
 
 ## Rect
 
+#### color
+Current color of the rectangle, in the form `{ r, g, b, a }`.
+
 #### Rect(x, y, w, h [, color, mode, lineWidth])
 Creates and returns a rectangular node.
 * `x`: x coordinate
@@ -144,6 +147,9 @@ Creates and returns a rectangular node.
 * `lineWidth` (default `1`): line width if mode is line
 
 ## Text
+
+#### color
+Current color of the text, in the form `{ r, g, b, a }`.
 
 #### Text(x, y, font, textString [, color])
 Creates and returns a text node.
@@ -161,3 +167,67 @@ Sets new text string.
 * `textString`: new text string, or a coloredtext table as defined by [LÖVE](https://love2d.org/wiki/Text:setf)
 * `wrapLimit`: maximum width before line-break happens
 * `alignMode`: text alignment, `'left'`, `'center'` or `'right'`
+
+## Image
+
+#### color
+Current color of the image, in the form `{ r, g, b, a }`.
+
+#### Image(x, y, image [, color])
+Creates and returns an image node.
+* `x`: x coordinate
+* `y`: y coordinate
+* `image`: an Image object or path to the image file
+* `color` (default `{1,1,1,1}`): text color
+
+## Quad
+
+#### color
+Current color of the quad, in the form `{ r, g, b, a }`.
+
+#### Quad(x, y, qx, qy, qw, qh, image [, color])
+Creates and returns a quad node.
+* `x`: x coordinate
+* `y`: y coordinate
+* `qx`: x coordinate of the quad in the image
+* `qy`: y coordinate of the quad in the image
+* `qw`: width of the quad
+* `qh`: height of the quad
+* `image`: an Image object or path to the image file
+* `color` (default `{1,1,1,1}`): text color
+
+## Wrapper
+Wrapper is a generic node that supports rendering of custom drawable types.
+
+#### Wrapper(x, y, w, h, target, renderer)
+Creates and returns a wrapper node.
+* `x`: x coordinate
+* `y`: y coordinate
+* `w`: width
+* `h`: height
+* `target`: drawable object to render
+* `renderer`: custom render function with the signature `function(target, x0, y0)`
+
+Example of using `Wrapper` to draw a gradient mesh:
+```lua
+function love.load()
+    local mesh = love.graphics.newMesh(
+        {
+            { 0,0, 0,0, 1,1,1,1 },
+            { 100,0, 1,0, 1,1,1,1 },
+            { 100,100, 1,1, 1,0,0,1 },
+            { 0,100, 0,1, 1,0,0,1 },
+        }, 'fan')
+
+    wrapper = Wrapper(120, 120, 100, 100, mesh,
+        function(target, x0, y0)
+            love.graphics.draw(target, x0, y0)
+        end)
+end
+
+-- ...
+
+function love.draw()
+    wrapper:draw()
+end
+```
