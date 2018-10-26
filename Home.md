@@ -127,7 +127,7 @@ Creates a scene that adapts to current dimensions of the game. The scene node ma
 * `designHeight`: design height
 * `sizeMode` (default `'expand'`): how the scene adapts to window size
     * `'expand'`: scaled to smaller dimension, the other will be expanded to fill
-    * `'cut'`: scaled to greated dimension, the other will be cut to fit
+    * `'cut'`: scaled to greater dimension, the other will be cut to fit
     * `'width'`: prioritize width, height will be expanded or cut accordingly
     * `'height'`: prioritize height, width will be expanded or cut accordingly
 
