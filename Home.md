@@ -1,5 +1,22 @@
 **amour** - a basic scene graph library for [LÖVE](https://love2d.org/).
 
+# Overview
+
+## Installation
+
+Just copy `amour` into the root folder of your game.
+
+## Dependencies
+
+* [classic](https://github.com/rxi/classic/) for OOP functionalities
+* [flux](https://github.com/rxi/flux) (optional) for tweening functionalities
+
+## Limitations
+
+* No support for z-index: child nodes added later will be drawn later.
+* Although transform properties like `x`, `y`, `r`, etc. can be read directly, they must be set via `updateXXX()` functions or the transforms won't be updated.
+* Usage of `flux` on transform properties must be done via `node:flux()` instead of `flux.to(node, ...)` to make sure node transform is updated.
+
 # Get Started
 
 ```lua
