@@ -148,6 +148,13 @@ Creates a scene that adapts to current dimensions of the game. The scene node ma
     * `'width'`: prioritize width, height will be expanded or cut accordingly
     * `'height'`: prioritize height, width will be expanded or cut accordingly
 
+## PixelScene
+
+#### PixelScene(designWidth, designHeight)
+Creates a pixel-perfect scene. Design size will be multiplied with an integral value big enough that the result is less than or equal to the screen size. The scene will then be expanded to fill the whole screen.
+* `designWidth`: minimum design width
+* `designHeight`: minimum design height
+
 ## Rect
 
 #### color
